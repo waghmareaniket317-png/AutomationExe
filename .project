@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+	<name>AutomationExcercies</name>
+	<comment></comment>
+	<projects>
+	</projects>
+	<buildSpec>
+		<!-- Java builder compiles .java files -->
+		<buildCommand>
+			<name>org.eclipse.jdt.core.javabuilder</name>
+			<arguments>
+			</arguments>
+		</buildCommand>
+		<!-- M2E builder keeps classpath in sync with pom.xml -->
+		<buildCommand>
+			<name>org.eclipse.m2e.core.maven2Builder</name>
+			<arguments>
+			</arguments>
+		</buildCommand>
+	</buildSpec>
+	<natures>
+		<!-- Java nature – required for compilation -->
+		<nature>org.eclipse.jdt.core.javanature</nature>
+		<!-- Maven nature – required for M2E dependency resolution -->
+		<nature>org.eclipse.m2e.core.maven2Nature</nature>
+	</natures>
+</projectDescription>

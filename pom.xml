@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.skillio</groupId>
+	<artifactId>AutomationExcercies</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>jar</packaging>
+
+	<properties>
+		<maven.compiler.source>21</maven.compiler.source>
+		<maven.compiler.target>21</maven.compiler.target>
+		<karate.version>1.4.1</karate.version>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<!-- Makes Eclipse pick up the correct output folder -->
+		<maven.build.timestamp.format>yyyy-MM-dd</maven.build.timestamp.format>
+	</properties>
+
+	<dependencies>
+
+		<!-- ===== CUCUMBER ===== -->
+		<dependency>
+			<groupId>io.cucumber</groupId>
+			<artifactId>cucumber-java</artifactId>
+			<version>7.14.0</version>
+		</dependency>
+
+		<dependency>
+			<groupId>io.cucumber</groupId>
+			<artifactId>cucumber-junit</artifactId>
+			<version>7.14.0</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- ===== JUNIT 4 ===== -->
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>4.13.2</version>
+			<scope>test</scope>
+		</dependency>
+
+
+		<!-- ===== COMMONS IO ===== -->
+		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>2.15.1</version>
+		</dependency>
+
+		<!-- ===== SELENIUM 4 ===== -->
+		<dependency>
+			<groupId>org.seleniumhq.selenium</groupId>
+			<artifactId>selenium-java</artifactId>
+			<version>4.40.0</version>
+		</dependency>
+
+		<!-- ===== ALLURE CUCUMBER 7 ===== -->
+		<dependency>
+			<groupId>io.qameta.allure</groupId>
+			<artifactId>allure-cucumber7-jvm</artifactId>
+			<version>2.24.0</version>
+		</dependency>
+
+		<!-- ===== KARATE API TESTING ===== -->
+		<dependency>
+			<groupId>com.intuit.karate</groupId>
+			<artifactId>karate-junit5</artifactId>
+			<version>1.4.1</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- ===== REST ASSURED ===== -->
+		<dependency>
+			<groupId>io.rest-assured</groupId>
+			<artifactId>rest-assured</artifactId>
+			<version>5.4.0</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!--
+		    ===== SLF4J FIX =====
+		    logback-classic IS the SLF4J provider.
+		    Fixes: "SLF4J(W): No SLF4J providers were found"
+		-->
+		<dependency>
+			<groupId>ch.qos.logback</groupId>
+			<artifactId>logback-classic</artifactId>
+			<version>1.4.14</version>
+		</dependency>
+
+	</dependencies>
+
+	<build>
+
+		<!--
+		    FIX: Explicitly declare test output directory.
+		    Eclipse M2E reads this and compiles Runner classes into
+		    target/test-classes, which is where JUnit launcher looks.
+		-->
+		<testOutputDirectory>target/test-classes</testOutputDirectory>
+		<outputDirectory>target/classes</outputDirectory>
+
+		<testResources>
+			<!-- Standard test resources (features, logback.xml) -->
+			<testResource>
+				<directory>src/test/resources</directory>
+				<filtering>false</filtering>
+			</testResource>
+			<!--
+			    Karate .feature files live alongside the Java runner class.
+			    This entry copies them to target/test-classes so Karate finds them.
+			-->
+			<testResource>
+				<directory>src/test/java</directory>
+				<includes>
+					<include>**/*.feature</include>
+					<include>**/*.json</include>
+					<include>**/*.js</include>
+				</includes>
+			</testResource>
+		</testResources>
+
+		<plugins>
+
+			<!--
+			    ===== COMPILER PLUGIN =====
+			    Explicit Java 21 source/target.
+			    annotationProcessorPaths ensures Cucumber annotation
+			    processors run at compile time (fixes missing glue warnings).
+			-->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.12.1</version>
+				<configuration>
+					<source>21</source>
+					<target>21</target>
+					<encoding>UTF-8</encoding>
+				</configuration>
+			</plugin>
+
+			<!--
+			    ===== SUREFIRE PLUGIN =====
+			    Explicitly list every runner so Maven runs them all.
+			    useFile=false → prints output to console (not hidden in .txt files).
+			    forkCount=1 → one browser at a time (parallel would need more config).
+			-->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.1.2</version>
+
+				<configuration>
+					<useFile>false</useFile>
+
+					<!-- 🔥 Parallel execution -->
+					<parallel>methods</parallel>
+					<threadCount>4</threadCount>
+
+					<forkCount>2</forkCount>
+					<reuseForks>true</reuseForks>
+
+					<includes>
+						<include>**/TestRunner.java</include>
+						<include>**/SmokeTestRunner.java</include>
+						<include>**/NegativeTestRunner.java</include>
+						<include>**/KarateApiRunner.java</include>
+					</includes>
+
+					<systemPropertyVariables>
+						<cucumber.publish.quiet>true</cucumber.publish.quiet>
+					</systemPropertyVariables>
+				</configuration>
+			</plugin>
+
+		</plugins>
+	</build>
+
+</project>

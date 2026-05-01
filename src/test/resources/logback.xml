@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    logback.xml  –  SLF4J Provider Configuration
+    ================================================
+    This file fixes the SLF4J warning:
+      "SLF4J(W): No SLF4J providers were found"
+
+    It configures logback-classic as the SLF4J provider and
+    sets log levels so the console only shows your test output,
+    not noisy framework internals.
+-->
+<configuration>
+
+    <!-- ── Console Appender ─────────────────────────────────── -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ── Suppress noisy framework loggers ─────────────────── -->
+    <logger name="org.openqa.selenium"       level="WARN"/>
+    <logger name="io.netty"                  level="WARN"/>
+    <logger name="org.asynchttpclient"       level="WARN"/>
+    <logger name="com.intuit.karate"         level="INFO"/>
+    <logger name="io.cucumber"               level="INFO"/>
+
+    <!-- ── Root logger ──────────────────────────────────────── -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+</configuration>
